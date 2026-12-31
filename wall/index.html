@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hana Mohey portfolio, Wall</title>
+<meta name="claude:search" content="Portfolio website of Hana Mohey, senior product designer. All 32 projects hang on an endless curved 3D wall that you drag, scroll or fly around in any direction. Click a project to open its case study, or use the list of all projects with filters. Deep night blue ground with bright project pictures.">
+<meta name="description" content="Portfolio of Hana Mohey, senior product designer. 32 projects and 18 full case studies.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/core.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="name">Hana Mohey</h1>
+  <nav aria-label="Main"><button type="button" data-open="list">Projects</button><button type="button" data-open="about">About</button><button type="button" data-open="contact">Contact</button></nav>
+</header>
+<main class="stage" id="stage">
+  <canvas id="view" aria-hidden="true"></canvas>
+  <a id="hot" tabindex="-1" aria-hidden="true" draggable="false"></a>
+  <div class="label" id="label" aria-hidden="true"><b id="who"></b><span id="line"></span></div>
+  <p class="role">Senior product designer, Egypt<span id="hint">Drag the wall to look around</span></p>
+</main>
+
+<dialog id="list" aria-label="All projects">
+  <button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h2>All projects</h2>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+  <ul id="rows"></ul>
+</dialog>
+<dialog id="about" aria-label="About">
+  <button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h2>About</h2>
+  <p>I design products for people with complicated work: clinic staff, insurance teams, sales agents, dental labs and scrap dealers.</p>
+  <p>I map how the job really runs, then draw every screen and state it needs, often in both Arabic and English.</p>
+</dialog>
+<dialog id="contact" aria-label="Contact">
+  <button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h2>Contact</h2>
+  <a class="big" href="https://linkedin.com/in/hana-mohey-5a8131199" target="_blank" rel="noopener">LinkedIn<span>Message me</span></a>
+  <a class="big" href="https://www.behance.net/HanaMohey99" target="_blank" rel="noopener">Behance<span>See my profile</span></a>
+</dialog>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<script defer src="assets/projects.js"></script>
+<script defer src="assets/covers.js"></script>
+<script defer src="assets/core.js"></script>
+<script defer src="assets/main.js"></script>
+</body>
+</html>

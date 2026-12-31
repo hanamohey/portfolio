@@ -1,0 +1,54 @@
+:root { --bg: #1d0f22; --ink: #fff; --pad: clamp(20px, 3.4vw, 56px); --row: clamp(66px, 13.5svh, 128px); --io: cubic-bezier(.76, 0, .18, 1); --out: cubic-bezier(.16, 1, .3, 1); }
+html { background: var(--bg); scroll-padding-top: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 "Hanken Grotesk", "Segoe UI", sans-serif; }
+.top { position: fixed; inset: 0 0 auto; z-index: 30; height: 76px; padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; }
+.name { font-weight: 500; font-size: 19px; }
+nav { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+nav a { padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 82% / 0 2px no-repeat; transition: background-size .5s var(--out); }
+nav a:hover { background-size: 100% 2px; }
+.top::before { content: ""; position: absolute; inset: 0 0 -30px; z-index: -1; background: linear-gradient(var(--bg) 55%, transparent); pointer-events: none; }
+
+.stretch { font-family: Anybody, Impact, sans-serif; font-weight: 800; line-height: .8; margin: 0; }
+.stretch > span { display: flex; justify-content: space-between; white-space: nowrap; user-select: none; }
+.stretch i { font-style: normal; display: block; font-stretch: var(--w, 100%); font-variation-settings: "wdth" var(--v, 100); }
+.intro { min-height: 100svh; padding: 92px var(--pad) 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+.intro h1 { display: grid; gap: .03em; }
+.role, .say { font-size: clamp(17px, 1.4vw, 21px); }
+.say { max-width: 62ch; margin-left: auto; line-height: 1.5; }
+
+.work { display: grid; grid-template-columns: minmax(0, 57fr) minmax(0, 43fr); position: relative; }
+.list { padding: calc(50svh - var(--row) / 2) 0 calc(50svh - var(--row) / 2) var(--pad); }
+.list li { height: var(--row); }
+.list a { height: 100%; display: flex; align-items: center; font-family: Anybody, Impact, sans-serif; font-weight: 700; font-size: calc(var(--row) * .84); line-height: 1; white-space: nowrap; font-stretch: calc(var(--v, 50) * 1%); font-variation-settings: "wdth" var(--v, 50); opacity: var(--o, .3); outline-offset: -4px; }
+.list small { display: none; }
+.side { position: sticky; top: 0; height: 100svh; }
+.side a { position: absolute; inset: 0; display: block; }
+.side canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.side img { position: absolute; left: 8%; top: 50%; width: 84%; translate: 0 -50%; }
+.cap { position: absolute; left: 9%; right: 9%; top: calc(50% + 43vw * .84 / 1.278 / 2 + 22px); display: grid; gap: 10px; justify-items: start; }
+.cap b { font-weight: 500; padding-bottom: 2px; border-bottom: 2px solid; }
+.contact { min-height: 100svh; padding: 110px var(--pad) 40px; display: grid; align-content: center; gap: 5svh; }
+.contact .stretch { padding: .06em 0; }
+footer { padding: 28px var(--pad); display: flex; justify-content: space-between; }
+footer a { padding: 8px 0; margin: -8px 0; }
+
+.wipe.cover { animation: open .76s var(--io) both; }
+.wipe.leave { animation: shut .8s var(--io) both; }
+@keyframes open { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
+@keyframes shut { from { clip-path: inset(0); } to { clip-path: inset(50% 0); } }
+
+@media (max-width: 900px) {
+  :root { --row: clamp(54px, 8.6svh, 76px); }
+  .top { height: 66px; } nav { gap: 15px; font-size: 16px; }
+  .work { display: block; }
+  .side { top: 0; height: 47svh; z-index: 5; background: linear-gradient(var(--bg) 92%, transparent); }
+  .work { display: flex; flex-direction: column-reverse; }
+  .side a { inset: 66px 0 0; }
+  .side canvas { height: 72%; }
+  .side img { height: 72%; width: auto; left: 50%; translate: -50% 0; top: 0; }
+  .cap { left: var(--pad); right: var(--pad); top: 73%; gap: 4px; font-size: 16px; line-height: 1.35; }
+  .list { padding: 10svh var(--pad) 40svh; }
+  .list a { font-size: calc(var(--row) * .78); }
+  .say { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .wipe.leave { visibility: hidden; } }
